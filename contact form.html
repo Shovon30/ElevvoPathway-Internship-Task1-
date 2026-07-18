@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get in Touch — Contact</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDEAE2;
+    --surface:#FBFAF6;
+    --ink:#20263D;
+    --ink-soft:#5B6178;
+    --brass:#B8863C;
+    --brass-dark:#93692B;
+    --stamp-red:#A8433E;
+    --line:#D9D3C5;
+    --focus-ring: rgba(184,134,60,0.35);
+    --radius: 3px;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    min-height:100vh;
+  }
+
+  body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 20px;
+  }
+
+  .sheet{
+    width:100%;
+    max-width:980px;
+    display:grid;
+    grid-template-columns:340px 1fr;
+    background:var(--surface);
+    border-radius:6px;
+    overflow:hidden;
+    box-shadow:0 1px 2px rgba(32,38,61,0.06), 0 20px 48px -24px rgba(32,38,61,0.35);
+    border:1px solid var(--line);
+  }
+
+  /* ---------- Letterhead panel ---------- */
+  .letterhead{
+    position:relative;
+    background:var(--ink);
+    color:var(--paper);
+    padding:44px 36px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+
+  .mark{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--brass);
+    border:1px solid rgba(184,134,60,0.5);
+    padding:5px 10px;
+    width:fit-content;
+    border-radius:2px;
+  }
+
+  .letterhead h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:2.5rem;
+    line-height:1.08;
+    margin:28px 0 12px;
+    letter-spacing:-0.01em;
+  }
+
+  .letterhead .sub{
+    font-size:0.94rem;
+    line-height:1.6;
+    color:#C7CBDA;
+    max-width:26ch;
+    margin:0;
+  }
+
+  .letterhead .rule{
+    margin-top:auto;
+    padding-top:28px;
+  }
+
+  .letterhead .rule .addr{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    line-height:1.9;
+    color:#9AA0B8;
+    border-top:1px solid rgba(255,255,255,0.14);
+    padding-top:14px;
+  }
+
+  /* postmark seal, decorative */
+  .postmark{
+    position:absolute;
+    right:-34px;
+    top:-34px;
+    width:168px;
+    height:168px;
+    opacity:0.9;
+  }
+
+  .postmark svg{ width:100%; height:100%; }
+  .postmark circle.ring{ fill:none; stroke:var(--brass); stroke-width:1; opacity:0.55; }
+  .postmark circle.ring-dash{ fill:none; stroke:var(--brass); stroke-width:1; stroke-dasharray:2 4; opacity:0.45; }
+  .postmark text{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:8.4px;
+    letter-spacing:0.22em;
+    fill:var(--brass);
+  }
+
+  /* ---------- Form panel ---------- */
+  .form-panel{
+    padding:44px 40px;
+  }
+
+  .panel-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 4px;
+  }
+
+  .panel-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.5rem;
+    margin:0 0 26px;
+  }
+
+  form{ display:flex; flex-direction:column; gap:18px; }
+
+  .row-pair{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+
+  .field{ display:flex; flex-direction:column; gap:7px; }
+
+  .field label{
+    font-size:0.82rem;
+    font-weight:600;
+    letter-spacing:0.01em;
+    color:var(--ink);
+  }
+
+  .field label .req{ color:var(--stamp-red); margin-left:2px; }
+
+  .field input,
+  .field textarea{
+    font-family:inherit;
+    font-size:0.95rem;
+    color:var(--ink);
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:11px 13px;
+    outline:none;
+    transition:border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .field textarea{
+    resize:vertical;
+    min-height:112px;
+    line-height:1.5;
+  }
+
+  .field input:hover,
+  .field textarea:hover{ border-color:#C3BCA9; }
+
+  .field input:focus,
+  .field textarea:focus{
+    border-color:var(--brass);
+    box-shadow:0 0 0 4px var(--focus-ring);
+  }
+
+  .field.invalid input,
+  .field.invalid textarea{
+    border-color:var(--stamp-red);
+  }
+
+  .field.invalid input:focus,
+  .field.invalid textarea:focus{
+    box-shadow:0 0 0 4px rgba(168,67,62,0.18);
+  }
+
+  .error{
+    font-size:0.78rem;
+    color:var(--stamp-red);
+    margin:0;
+    min-height:1em;
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  .submit-row{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-top:6px;
+  }
+
+  .submit-btn{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-weight:600;
+    font-size:0.92rem;
+    color:#fff;
+    background:var(--brass-dark);
+    border:none;
+    border-radius:var(--radius);
+    padding:13px 26px;
+    cursor:pointer;
+    letter-spacing:0.01em;
+    transition:background 0.15s ease, transform 0.1s ease;
+  }
+
+  .submit-btn:hover{ background:#7E5A24; }
+  .submit-btn:active{ transform:translateY(1px); }
+  .submit-btn:focus-visible{
+    outline:3px solid var(--brass);
+    outline-offset:2px;
+  }
+
+  .form-note{
+    font-size:0.78rem;
+    color:var(--ink-soft);
+  }
+
+  .shake{ animation:shake 0.32s ease; }
+  @keyframes shake{
+    10%,90%{ transform:translateX(-1px); }
+    20%,80%{ transform:translateX(2px); }
+    30%,50%,70%{ transform:translateX(-4px); }
+    40%,60%{ transform:translateX(4px); }
+  }
+
+  /* ---------- Success state ---------- */
+  .success{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:20px 0 4px;
+  }
+
+  .success[hidden]{ display:none; }
+
+  .stamp{
+    flex:none;
+    width:74px;
+    height:74px;
+    border:3px solid var(--brass-dark);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:500;
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    color:var(--brass-dark);
+    transform:rotate(-14deg) scale(0);
+    animation:stampIn 0.4s cubic-bezier(.2,1.6,.4,1) forwards;
+  }
+
+  @keyframes stampIn{
+    0%{ transform:rotate(-14deg) scale(2); opacity:0; }
+    60%{ transform:rotate(-14deg) scale(0.92); opacity:1; }
+    100%{ transform:rotate(-14deg) scale(1); opacity:1; }
+  }
+
+  .success p{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem;
+    letter-spacing:0.03em;
+    line-height:1.7;
+    color:var(--ink);
+    margin:0;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .shake, .stamp{ animation:none !important; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:760px){
+    .sheet{ grid-template-columns:1fr; }
+    .letterhead{ padding:30px 26px; }
+    .letterhead h1{ font-size:1.7rem; margin:18px 0 8px; }
+    .letterhead .sub{ max-width:none; }
+    .letterhead .rule{ margin-top:20px; padding-top:0; }
+    .letterhead .rule .addr{ display:none; }
+    .postmark{ width:108px; height:108px; right:-20px; top:-20px; }
+    .form-panel{ padding:30px 24px 36px; }
+    .row-pair{ grid-template-columns:1fr; gap:18px; }
+  }
+
+  @media (max-width:420px){
+    body{ padding:0; }
+    .sheet{ border-radius:0; border:none; box-shadow:none; min-height:100vh; }
+  }
+</style>
+</head>
+<body>
+
+<main class="sheet">
+
+  <section class="letterhead">
+    <span class="mark">No. 04 — Correspondence</span>
+    <h1>Send a<br>Message</h1>
+    <p class="sub">Write what's on your mind. Every message here is read and answered personally.</p>
+
+    <div class="postmark" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <circle class="ring" cx="50" cy="50" r="46"></circle>
+        <circle class="ring-dash" cx="50" cy="50" r="38"></circle>
+        <path id="circlePath" d="M 50,50 m -30,0 a 30,30 0 1,1 60,0 a 30,30 0 1,1 -60,0" fill="none"></path>
+        <text>
+          <textPath href="#circlePath" startOffset="0%">CORRESPONDENCE · RECEIVED · </textPath>
+        </text>
+      </svg>
+    </div>
+
+    <div class="rule">
+      <div class="addr">
+        DEPT. OF CONTACT<br>
+        REPLIES DISPATCHED DAILY<br>
+        EST. LOCAL TIME
+      </div>
+    </div>
+  </section>
+
+  <section class="form-panel">
+    <p class="panel-eyebrow">Get in touch</p>
+    <h2 class="panel-title">Fill in the details below</h2>
+
+    <form id="contactForm" novalidate>
+
+      <div class="field" data-field="name">
+        <label for="name">Full Name<span class="req">*</span></label>
+        <input type="text" id="name" name="name" autocomplete="name" placeholder="Jane Doe">
+        <p class="error" id="nameError" role="alert"></p>
+      </div>
+
+      <div class="row-pair">
+        <div class="field" data-field="email">
+          <label for="email">Email Address<span class="req">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="jane@example.com">
+          <p class="error" id="emailError" role="alert"></p>
+        </div>
+
+        <div class="field" data-field="subject">
+          <label for="subject">Subject<span class="req">*</span></label>
+          <input type="text" id="subject" name="subject" placeholder="What's this about?">
+          <p class="error" id="subjectError" role="alert"></p>
+        </div>
+      </div>
+
+      <div class="field" data-field="message">
+        <label for="message">Message<span class="req">*</span></label>
+        <textarea id="message" name="message" placeholder="Write your message here..."></textarea>
+        <p class="error" id="messageError" role="alert"></p>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit" class="submit-btn">Send Message</button>
+        <span class="form-note">Fields marked * are required</span>
+      </div>
+    </form>
+
+    <div class="success" id="successMsg" hidden>
+      <div class="stamp">SENT</div>
+      <p>MESSAGE SENT — STOP —<br>WE WILL REPLY SOON — STOP</p>
+    </div>
+
+  </section>
+</main>
+
+<script>
+  const form = document.getElementById('contactForm');
+  const successMsg = document.getElementById('successMsg');
+
+  const fields = {
+    name:    { el: document.getElementById('name'),    error: document.getElementById('nameError') },
+    email:   { el: document.getElementById('email'),   error: document.getElementById('emailError') },
+    subject: { el: document.getElementById('subject'), error: document.getElementById('subjectError') },
+    message: { el: document.getElementById('message'), error: document.getElementById('messageError') }
+  };
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function setError(key, msg){
+    const { el, error } = fields[key];
+    error.textContent = msg;
+    el.closest('.field').classList.toggle('invalid', Boolean(msg));
+    el.setAttribute('aria-invalid', Boolean(msg));
+  }
+
+  function validateField(key){
+    const value = fields[key].el.value.trim();
+
+    if (!value){
+      setError(key, 'This field is required.');
+      return false;
+    }
+
+    if (key === 'email' && !emailPattern.test(value)){
+      setError(key, 'Enter a valid email address.');
+      return false;
+    }
+
+    setError(key, '');
+    return true;
+  }
+
+  Object.keys(fields).forEach(key => {
+    fields[key].el.addEventListener('blur', () => validateField(key));
+    fields[key].el.addEventListener('input', () => {
+      if (fields[key].el.closest('.field').classList.contains('invalid')) {
+        validateField(key);
+      }
+    });
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const keys = Object.keys(fields);
+    const validity = keys.map(validateField);
+    const allValid = validity.every(Boolean);
+
+    if (!allValid){
+      form.classList.remove('shake');
+      void form.offsetWidth; // restart animation
+      form.classList.add('shake');
+      const firstInvalidKey = keys[validity.indexOf(false)];
+      fields[firstInvalidKey].el.focus();
+      return;
+    }
+
+    // Simulate a successful send
+    form.hidden = true;
+    successMsg.hidden = false;
+    successMsg.querySelector('.stamp').style.animation = 'none';
+    void successMsg.offsetWidth;
+    successMsg.querySelector('.stamp').style.animation = '';
+  });
+</script>
+
+</body>
+</html>
